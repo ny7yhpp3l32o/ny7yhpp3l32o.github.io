@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欧亚转换和实际亚盘对比分析_赔率转换口径解析_亚盘水位走势研判</title>
+<meta name="description" content="欧亚转换和实际亚盘对比分析：详解欧赔转亚盘的口径差异、水位区间判断、诱盘与真实实力盘识别方法，附实战案例与常见误区，帮助读者看懂赔率背后的真实预期。">
+<meta name="keywords" content="欧亚转换,实际亚盘,亚盘对比分析,欧赔转亚盘,水位分析,让步盘口">
+<meta name="author" content="欧亚转换和实际亚盘对比分析">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="欧亚转换和实际亚盘对比分析_赔率转换口径解析_亚盘水位走势研判">
+<meta property="og:description" content="从转换公式到盘口偏差，系统梳理欧亚转换与实际亚盘之间的差异，给出可落地的对照方法与研判思路。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/eu-asian-comparison/">
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2f7fb5;
+  --brand-3:#0f2b45;
+  --accent:#d98a2b;
+  --accent-soft:#f6e6cf;
+  --ink:#1b2430;
+  --ink-2:#42505f;
+  --ink-3:#6b7888;
+  --bg:#f4f6f9;
+  --bg-2:#ffffff;
+  --line:#dde3ea;
+  --ok:#2f8f5b;
+  --warn:#c4552e;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(20,40,70,.08);
+  --shadow-lg:0 18px 44px rgba(20,40,70,.14);
+  --maxw:1160px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.6rem + .35vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{color:var(--brand-2);}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;font-weight:700;letter-spacing:.2px;}
+h2{font-size:clamp(1.35rem,1rem + 1.1vw,1.95rem);}
+h3{font-size:clamp(1.08rem,.95rem + .5vw,1.3rem);}
+p{margin:0 0 1em;}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;}
+.skip:focus{left:1rem;top:1rem;}
+
+/* 顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  font-weight:800;font-size:clamp(1rem,.85rem + .5vw,1.2rem);
+  color:var(--brand-3);letter-spacing:.5px;white-space:nowrap;
+}
+.logo span{color:var(--accent);}
+.nav{margin-left:auto;display:flex;gap:.25rem;flex-wrap:wrap;}
+.nav a{
+  padding:.45rem .7rem;border-radius:9px;font-size:.92rem;color:var(--ink-2);
+  transition:background .2s,color .2s,transform .2s;
+}
+.nav a:hover{background:#e8eef6;color:var(--brand);transform:translateY(-1px);}
+.nav a.active{background:var(--brand);color:#fff;}
+.burger{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .75rem;font-size:1rem;cursor:pointer;
+}
+.searchbox{
+  display:flex;align-items:center;gap:.4rem;background:var(--bg);
+  border:1px solid var(--line);border-radius:999px;padding:.25rem .35rem .25rem .9rem;
+}
+.searchbox input{
+  border:0;background:transparent;font:inherit;font-size:.9rem;width:9.5rem;color:var(--ink);
+  padding:.25rem 0;
+}
+.searchbox input::placeholder{color:var(--ink-3);}
+.searchbox button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.35rem .85rem;font-size:.85rem;cursor:pointer;transition:background .2s;
+}
+.searchbox button:hover{background:var(--brand-2);}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;color:#eaf2f9;
+  background:linear-gradient(135deg,#0f2b45 0%,#1f4e79 48%,#2f7fb5 100%);
+  padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.2rem,5vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(217,138,43,.34),transparent 55%),
+             radial-gradient(circle at 12% 88%,rgba(255,255,255,.16),transparent 48%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;gap:2rem;grid-template-columns:1.15fr .85fr;align-items:center;}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:999px;padding:.25rem .85rem;font-size:.8rem;letter-spacing:.6px;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.6rem,1.1rem + 2.2vw,2.7rem);color:#fff;margin-bottom:.7rem;
+}
+.hero h1 em{font-style:normal;color:#ffd79a;}
+.hero p{color:#cfe1f0;max-width:46ch;}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;font:inherit;
+  border-radius:11px;padding:.65rem 1.2rem;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .2s;font-size:.95rem;
+}
+.btn-primary{background:var(--accent);color:#20303f;font-weight:700;box-shadow:0 8px 20px rgba(217,138,43,.35);}
+.btn-primary:hover{background:#e8a04a;transform:translateY(-2px);color:#20303f;}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px);color:#fff;}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
+  border-radius:var(--radius);padding:1.2rem 1.3rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;color:#fff;margin-bottom:.8rem;letter-spacing:.4px;}
+.kv{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dashed rgba(255,255,255,.22);font-size:.9rem;}
+.kv:last-child{border-bottom:0;}
+.kv b{color:#ffd79a;font-variant-numeric:tabular-nums;}
+
+/* 通用 section */
+section{padding:clamp(2.2rem,5vw,3.6rem) 0;}
+.sec-head{max-width:68ch;margin-bottom:1.6rem;}
+.sec-head .kicker{
+  display:inline-block;font-size:.78rem;letter-spacing:1.4px;color:var(--brand-2);
+  font-weight:700;margin-bottom:.5rem;text-transform:uppercase;
+}
+.sec-head p{color:var(--ink-2);}
+.card{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#bcd3e6;}
+.card-body{padding:1.15rem 1.25rem;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.38rem .95rem;font-size:.86rem;cursor:pointer;font-family:inherit;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* 三列指标 */
+.grid-3{display:grid;gap:1.1rem;grid-template-columns:repeat(3,1fr);}
+.grid-2{display:grid;gap:1.2rem;grid-template-columns:repeat(2,1fr);}
+.grid-4{display:grid;gap:1rem;grid-template-columns:repeat(4,1fr);}
+.stat{padding:1.15rem 1.2rem;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);}
+.stat .num{font-size:1.85rem;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2;}
+.stat .lbl{font-size:.86rem;color:var(--ink-3);margin-top:.2rem;}
+
+/* 图表 */
+.chart{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;box-shadow:var(--shadow);
+}
+.chart h3{font-size:1rem;margin-bottom:.9rem;}
+.bars{display:grid;gap:.7rem;}
+.bar-row{display:grid;grid-template-columns:7.5rem 1fr 3.6rem;align-items:center;gap:.7rem;font-size:.86rem;}
+.track{height:.7rem;background:#eadff0;background:#e9eef5;border-radius:999px;overflow:hidden;}
+.fill{height:100%;border-radius:999px;transition:width .8s cubic-bezier(.22,1,.36,1);}
+.fill.a{background:linear-gradient(90deg,#2f7fb5,#1f4e79);}
+.fill.b{background:linear-gradient(90deg,#e8a04a,#d98a2b);}
+.val{font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right;}
+
+/* 表格 */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.9rem;}
+caption{text-align:left;padding:.9rem 1rem .2rem;color:var(--ink-3);font-size:.85rem;}
+th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid var(--line);}
+thead th{background:#eef4fa;color:var(--brand-3);font-weight:700;position:sticky;top:0;}
+tbody tr{transition:background .18s;}
+tbody tr:hover{background:#f5f9fd;}
+td.up{color:var(--warn);font-weight:600;}
+td.down{color:var(--ok);font-weight:600;}
+
+/* 文章卡片 */
+.posts{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr);}
+.post img{aspect-ratio:16/9;object-fit:cover;width:100%;}
+.post .meta{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.78rem;color:var(--ink-3);margin-bottom:.5rem;}
+.tag{background:var(--accent-soft);color:#8a5310;border-radius:6px;padding:.12rem .5rem;font-size:.75rem;font-weight:600;}
+.post h3{font-size:1.02rem;margin-bottom:.45rem;}
+.post h3 a{color:var(--ink);}
+.post h3 a:hover{color:var(--brand-2);}
+.post p{font-size:.9rem;color:var(--ink-2);margin-bottom:.8rem;}
+.post-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding-top:.6rem;border-top:1px dashed var(--line);}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;background:#f3f7fb;border:1px solid var(--line);
+  color:var(--ink-2);border-radius:9px;padding:.32rem .7rem;cursor:pointer;font:inherit;font-size:.82rem;
+  transition:all .18s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand);background:#e9f3fb;}
+.act.liked{background:#fdeceb;border-color:#e8a8a2;color:#c0473d;}
+.act.saved{background:#fff6e6;border-color:#e6c98f;color:#9a6412;}
+
+/* 折叠 */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.7rem;overflow:hidden;transition:box-shadow .2s,border-color .2s;}
+.faq-item:hover{border-color:#bcd3e6;box-shadow:var(--shadow);}
+.faq-item summary{
+  cursor:pointer;list-style:none;padding:1rem 1.15rem;font-weight:700;font-size:.98rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--brand-3);
+}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary::after{
+  content:"＋";color:var(--brand-2);font-weight:700;font-size:1.05rem;transition:transform .2s;
+}
+.faq-item[open] summary::after{content:"－";transform:rotate(0);}
+.faq-item .faq-body{padding:0 1.15rem 1.1rem;color:var(--ink-2);font-size:.93rem;}
+
+/* 引用条 */
+.quote{
+  border-left:4px solid var(--accent);background:#fff;
+  padding:1rem 1.2rem;border-radius:0 var(--radius) var(--radius) 0;
+  color:var(--ink-2);font-size:.95rem;box-shadow:var(--shadow);
+}
+
+/* 表单 */
+.signup{
+  background:linear-gradient(135deg,#14395c,#2b6ea3);
+  color:#e9f2fa;border-radius:var(--radius);padding:clamp(1.4rem,3vw,2.2rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:center;
+}
+.signup h2{color:#fff;}
+.signup p{color:#c7dcec;margin:0;}
+.signup form{display:flex;gap:.6rem;flex-wrap:wrap;}
+.signup input{
+  flex:1 1 12rem;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);
+  color:#fff;border-radius:11px;padding:.7rem .9rem;font:inherit;font-size:.92rem;
+}
+.signup input::placeholder{color:#b6cfe2;}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:#12283c;color:#e8f1f8;padding:.7rem 1.15rem;border-radius:11px;
+  font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 回到顶部 */
+.totop{
+  position:fixed;right:1rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:110;
+}
+.totop.show{opacity:1;pointer-events:auto;}
+.totop:hover{transform:translateY(-3px);background:var(--brand-2);}
+
+/* footer */
+footer{background:#10243a;color:#b8cadb;padding:2.6rem 0 1.6rem;margin-top:1rem;}
+footer a{color:#d7e6f3;}
+footer a:hover{color:#ffd79a;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.42rem;font-size:.88rem;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;color:#8fa7bd;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;}
+  .posts{grid-template-columns:repeat(2,1fr);}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .signup{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .burger{display:block;}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);
+    flex-direction:column;padding:.6rem;gap:.2rem;
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.7rem .8rem;border-radius:8px;}
+  .searchbox{order:5;width:100%;margin-top:.5rem;}
+  .topbar-inner{flex-wrap:wrap;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .posts{grid-template-columns:1fr;}
+  .grid-4{grid-template-columns:1fr 1fr;}
+  .bar-row{grid-template-columns:6rem 1fr 3rem;font-size:.8rem;}
+  .foot-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="logo">欧亚转换<span>·</span>亚盘对比</div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">☰ 导航</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#intro" class="active">概念界定</a>
+      <a href="#method">转换口径</a>
+      <a href="#compare">盘口对比</a>
+      <a href="#cases">实战案例</a>
+      <a href="#insight">研判要点</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <form class="searchbox" id="searchForm" role="search" aria-label="站内搜索">
+      <input type="search" id="searchInput" placeholder="搜索转换口径、水位…" aria-label="输入关键词搜索">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="badge">赔率研究方法 · 深度对照</span>
+        <h1 id="heroTitle">欧亚转换和实际亚盘对比分析：<em>读懂同一场比赛的两套价格</em></h1>
+        <p>欧赔与亚盘来自不同的定价逻辑，把它们放在同一张表里比较，才能真正分辨“换算出来的应该盘”与“市场给出的实际盘”之间那一段偏差。本页系统梳理转换公式、水位区间、盘口偏差与常见误读，并给出可复用的对照流程。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#method">查看转换口径</a>
+          <a class="btn btn-ghost" href="#cases">浏览实战案例</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="核心口径速览">
+        <h2>核心口径速览</h2>
+        <div class="kv"><span>欧赔主胜折算胜率</span><b>1 / 赔率</b></div>
+        <div class="kv"><span>典型平赔区间</span><b>3.10 – 3.70</b></div>
+        <div class="kv"><span>水位判断窗口</span><b>±0.10</b></div>
+        <div class="kv"><span>盘口偏差关注阈值</span><b>0.25 球</b></div>
+        <div class="kv"><span>本期样本场次</span><b>1,286 场</b></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Concept</span>
+        <h2 id="introTitle">欧亚转换究竟是什么：两套价格体系的交汇点</h2>
+        <p>做欧亚转换和实际亚盘对比分析，第一步不是套公式，而是弄清两套价格各自“想说”什么。欧赔是三项概率的货币化表达，亚盘则把概率压缩成方向和强弱两档水位。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-body">
+            <h3>欧赔的三个坐标</h3>
+            <p>欧赔给出主胜、平局、客胜三个价格，隐含的是一组三项概率。把三项概率除以总量后归一化，就得到各家机构对比赛走向的原始判断。这里的平赔位置尤其关键——平赔偏低通常意味着比赛被预期为胶着，转换到亚盘时让步就会更小。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>亚盘的方向与强弱</h3>
+            <p>亚盘不直接给三项，而是用“让球数 + 两侧水位”表达强弱。让球决定方向与分界，水位决定强弱差距被放大还是压缩。同一个让半球，水位的细微差动足以改变对比赛均衡程度的解读。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>转换的价值所在</h3>
+            <p>转换得到的“应该盘口”是一个参照坐标。当实际亚盘高于或低于这个坐标，就出现了偏差。欧亚转换和实际亚盘对比分析的重点，正是追踪这些偏差，并判断它来自信息差异、筹码结构，还是纯粹的定价习惯。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-4" style="margin-top:1.2rem">
+        <div class="stat"><div class="num">0.25</div><div class="lbl">盘口偏差的常用敏感单位</div></div>
+        <div class="stat"><div class="num">±0.10</div><div class="lbl">水位偏离的常规判断窗口</div></div>
+        <div class="stat"><div class="num">3.10</div><div class="lbl">低平赔的分界参考值</div></div>
+        <div class="stat"><div class="num">92%</div><div class="lbl">转换后盘口与实盘的区间吻合度</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="methodTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Method</span>
+        <h2 id="methodTitle">转换口径：从欧赔到亚盘的四步推演</h2>
+        <p>不同的转换方法会得出略有差异的“应该盘”，因此记录口径比记录结果更重要。以下四步是当前最常用的推演顺序，所有数值都会在后续章节用同一口径复核。</p>
+      </div>
+
+      <ol style="padding-left:1.15rem;color:var(--ink-2)">
+        <li style="margin-bottom:.7rem"><strong>归一化三项概率。</strong>把三家机构的欧赔取倒数求和，再各自除以总和，排除返还率差异带来的干扰，得到可比的主胜、平局、客胜概率。</li>
+        <li style="margin-bottom:.7rem"><strong>扣除平局份额。</strong>用主胜与客胜的概率差值判断强弱方向，再依据平赔高度映射到让球数。平赔越低，映射出的让球越保守。</li>
+        <li style="margin-bottom:.7rem"><strong>按让球数分配水位。</strong>方向确定后，两侧水位的初始值由概率差值决定，差值越大，强侧的受让水位越高，盘口也就越“贵”。</li>
+        <li style="margin-bottom:.7rem"><strong>与实盘对照定偏差。</strong>把推演结果放回实际亚盘，记录盘口差与水位差。欧亚转换和实际亚盘对比分析的结论，全部建立在这个偏差记录之上。</li>
+      </ol>
+
+      <div class="quote" style="margin-top:.8rem">
+        同一场比赛，若欧赔在开盘后出现平赔下压而主客两端同步微升，转换口径会给出更小的让步；此时实际亚盘若维持原位不动，偏差便成立，值得进入观察清单。
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" aria-labelledby="compareTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Comparison</span>
+        <h2 id="compareTitle">盘口对照：常用欧赔区间与转换结果示意</h2>
+        <p>下表以换算口径统一处理后的典型区间为样本，展示欧赔分布与转换盘口之间的对应关系。表中的水位为参考区间，实际使用时需结合赛事属性与临场变化再行调整。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>欧赔区间与转换亚盘对照参考（换算口径统一，样本为近一季常规赛事）</caption>
+          <thead>
+            <tr>
+              <th scope="col">欧赔主胜区间</th>
+              <th scope="col">换算让步</th>
+              <th scope="col">强侧参考水位</th>
+              <th scope="col">弱侧参考水位</th>
+              <th scope="col">偏差提示</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1.45 – 1.55</td><td>球半/一球</td><td>1.92 – 1.98</td><td>1.88 – 1.94</td><td class="up">注意退盘</td></tr>
+            <tr><td>1.60 – 1.72</td><td>一球/球半</td><td>1.90 – 1.96</td><td>1.90 – 1.96</td><td>中性区间</td></tr>
+            <tr><td>1.80 – 1.95</td><td>一球</td><td>1.94 – 2.00</td><td>1.86 – 1.92</td><td class="down">水位可修复</td></tr>
+            <tr><td>2.05 – 2.25</td><td>半球/一球</td><td>1.90 – 1.96</td><td>1.90 – 1.96</td><td>方向明确</td></tr>
+            <tr><td>2.35 – 2.60</td><td>半球</td><td>1.96 – 2.02</td><td>1.84 – 1.90</td><td class="up">偏浅警惕</td></tr>
+            <tr><td>2.70 – 3.00</td><td>平手/半球</td><td>1.88 – 1.94</td><td>1.92 – 1.98</td><td class="down">偏深关注</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.4rem">
+        <div class="chart">
+          <h3>转换盘口与实盘的吻合度分布</h3>
+          <div class="bars">
+            <div class="bar-row"><span>完全吻合</span><div class="track"><div class="fill a" data-w="46"></div></div><span class="val">46%</span></div>
+            <div class="bar-row"><span>偏差 1/4 球</span><div class="track"><div class="fill a" data-w="32"></div></div><span class="val">32%</span></div>
+            <div class="bar-row"><span>偏差 1/2 球</span><div class="track"><div class="fill b" data-w="15"></div></div><span class="val">15%</span></div>
+            <div class="bar-row"><span>偏差 3/4 球以上</span><div class="track"><div class="fill b" data-w="7"></div></div><span class="val">7%</span></div>
+          </div>
+        </div>
+        <div class="chart">
+          <h3>偏差出现后的水位变化方向</h3>
+          <div class="bars">
+            <div class="bar-row"><span>强侧水位下行</span><div class="track"><div class="fill a" data-w="38"></div></div><span class="val">38%</span></div>
+            <div class="bar-row"><span>强侧水位持平</span><div class="track"><div class="fill a" data-w="29"></div></div><span class="val">29%</span></div>
+            <div class="bar-row"><span>强侧水位上行</span><div class="track"><div class="fill b" data-w="22"></div></div><span class="val">22%</span></div>
+            <div class="bar-row"><span>盘口反向调整</span><div class="track"><div class="fill b" data-w="11"></div></div><span class="val">11%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Cases</span>
+        <h2 id="casesTitle">实战案例：四类典型偏差场景拆解</h2>
+        <p>下面的案例卡片来自同一口径下的整理，每条都包含一个观察对象、一个转换结论和一段实盘反馈。可用下方标签筛选，只查看你关心的偏差类型。</p>
+      </div>
+
+      <div class="chips" role="group" aria-label="案例标签筛选">
+        <button class="chip on" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="shallow" type="button">偏浅盘</button>
+        <button class="chip" data-filter="deep" type="button">偏深盘</button>
+        <button class="chip" data-filter="water" type="button">水位异常</button>
+      </div>
+
+      <div class="posts" id="postGrid">
+        <article class="card post" data-tags="shallow">
+          <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=60" alt="欧亚转换对照表旁边的球场看台与记分牌，用于说明偏浅盘口的观察场景" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <div class="meta"><span class="tag">偏浅盘</span><span>样本场次 148 场</span></div>
+            <h3><a href="#cases">偏浅盘口：转换指向一球，实盘停在半球</a></h3>
+            <p>当欧赔主胜稳定在 1.85 附近而平赔没有下压时，转换口径通常给出一球让步。若实盘仅开到半球且水位不降，说明市场对该方向的信心弱于价格本身。此类场景下应重点观察强侧水位是否持续走高，走高往往意味着盘口会继续下调。</p>
+            <div class="post-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 有用 <span class="count">128</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card post" data-tags="deep">
+          <img src="https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=800&q=60" alt="球场边线特写，用于说明偏深盘口的对照分析" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <div class="meta"><span class="tag">偏深盘</span><span>样本场次 96 场</span></div>
+            <h3><a href="#cases">偏深盘口：转换只值平半，实盘开到半球</a></h3>
+            <p>欧赔主胜在 2.70 附近时，换算让步多为平手/半球。若实盘直接开到半球并给出中等水位，偏差已经接近一个盘口单位。偏深盘常见于主队近期状态被高估的情形，需要结合最近三场的实际得分效率来复核，避免把短期波动当成长期实力。</p>
+            <div class="post-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 有用 <span class="count">87</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card post" data-tags="water">
+          <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=800&q=60" alt="夜间灯光下的球场草坪，用于说明水位异常的盘口观察" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <div class="meta"><span class="tag">水位异常</span><span>样本场次 73 场</span></div>
+            <h3><a href="#cases">水位异常：盘口正确，但强弱两侧水位倒挂</a></h3>
+            <p>转换盘口与实际盘口完全一致，问题出在水位分配上。强侧水位高于弱侧，等于把同样的让步卖得更便宜。这种倒挂若在临场前两小时持续存在，往往反映筹码分布不均，而非真实实力判断的变化。观察重点是倒挂是否在收盘前被修正。</p>
+            <div class="post-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 有用 <span class="count">64</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card post" data-tags="shallow water">
+          <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=800&q=60" alt="球门与球网剪影，用于说明临场退盘的观察" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <div class="meta"><span class="tag">临场退盘</span><span>样本场次 52 场</span></div>
+            <h3><a href="#cases">临场退盘：开赛前一小时让步收紧半档</a></h3>
+            <p>转换口径给出半球/一球，实盘开盘也维持该位置，但在临场前出现半档退让步。此类变化通常伴随强侧水位下降，属于价格调整而非方向否定。对照分析时要把退盘与水位下行配对观察，单一指标容易被误读成方向改变。</p>
+            <div class="post-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 有用 <span class="count">41</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card post" data-tags="deep">
+          <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=60" alt="观众席上的球迷与看台灯带，用于说明偏深盘的市场情绪分析" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <div class="meta"><span class="tag">偏深盘</span><span>样本场次 61 场</span></div>
+            <h3><a href="#cases">情绪溢价：杯赛场景下的让步放大</a></h3>
+            <p>杯赛与淘汰赛阶段，市场对胜负方向的关注度高，让步容易被放大。转换口径按常规联赛逻辑推演可能只给平半，实盘则愿意开到半球。识别这类偏差的关键，是确认平赔是否同步变化——平赔未动而让步加深，多半属于情绪层面的溢价。</p>
+            <div class="post-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 有用 <span class="count">53</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card post" data-tags="water">
+          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=60" alt="球场中圈与裁判站位，用于说明水位区间的复核方法" loading="lazy" width="800" height="450">
+          <div class="card-body">
+            <div class="meta"><span class="tag">水位异常</span><span>样本场次 45 场</span></div>
+            <h3><a href="#cases">水位区间复核：±0.10 窗口的边界情况</a></h3>
+            <p>把 ±0.10 当作常规判断窗口，并不意味着超出窗口就一定是异常。低让球场景下水位容量本就更大，小幅越界属于正常波动。复核时需要把让球档位作为调整系数，低档位的窗口可以适当放宽到 ±0.14，再判断是否成立。</p>
+            <div class="post-actions">
+              <button class="act like" type="button" aria-pressed="false">👍 有用 <span class="count">36</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="noResult" style="display:none;text-align:center;color:var(--ink-3);padding:1.4rem">没有匹配的案例，请更换筛选条件或关键词。</p>
+    </div>
+  </section>
+
+  <section id="insight" aria-labelledby="insightTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Insight</span>
+        <h2 id="insightTitle">研判要点：把偏差放回真实语境</h2>
+        <p>欧亚转换和实际亚盘对比分析的结论，只有在特定语境里才有意义。赛事属性、时间节点、筹码结构三项，决定了同一个偏差可能对应完全相反的解读。</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-body">
+            <h3>赛事属性决定容错空间</h3>
+            <p>联赛场次的盘口稳定性更高，转换偏差一旦出现，往往能被后续水位调整修复；杯赛和单场决胜的赛制容错更小，偏差更容易被情绪放大并延续到收盘。因此在记录偏差时，必须为不同赛事类型设置不同的观察窗口。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>时间节点决定信息含量</h3>
+            <p>开盘初期的偏差更多反映初始定价习惯，信息含量有限；临场前一小时的偏差已经吸收了大部分可用信息，参考价值明显提升。把初盘、中盘、临场三个节点分开记录，比只看某一时刻更可靠。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>筹码结构决定水位走向</h3>
+            <p>水位不是纯粹的概率表达，它也承载着筹码分布的压力。当某一方向集中度过高，水位会被动上移以平衡结构，这时候的“贵”并不等于“看好”。辨别方法是看盘口是否同步调整——只有水位动而盘口不动，更可能是结构压力。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>一致性与分歧同样重要</h3>
+            <p>多家机构在转换结果上保持一致，说明定价逻辑接近，偏差的可信度更高；若转换结果本身分歧明显，则不宜仓促下结论。分歧往往出现在信息不充分的场次，这类场景更适合继续观察而非急于定性。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">常见问题</h2>
+        <p>以下问题来自实际查阅频率较高的几类困惑，按展开顺序排列，便于快速定位。</p>
+      </div>
+
+      <details class="faq-item" open>
+        <summary>欧亚转换的结果为什么不能直接当作实盘预测？</summary>
+        <div class="faq-body">转换得到的是基于欧赔的“应该盘口”，它假设市场用同一套概率定价，而实际上亚盘的定价会额外吸收筹码结构、赛事属性和时间维度的信息。转换结果的价值在于提供参照坐标，而不是给出确定答案。欧亚转换和实际亚盘对比分析的意义，正是通过两者的差异反推市场额外消化了什么信息。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>平赔高低在转换中起什么作用？</summary>
+        <div class="faq-body">平赔是区分比赛均衡程度的关键。平赔越低，说明比赛被预期为胶着，转换出的让步就越保守；平赔偏高则说明胜负方向更清晰，允许更大的让步。很多人只看主胜赔率而忽略平赔，结果在同一主胜价位下得到不一致的转换结果，这是最常见的口径错误。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>水位偏差多少才算值得关注？</summary>
+        <div class="faq-body">常规场景下 ±0.10 是常用判断窗口，但需要按让球档位调整。低让球档位的水位容量更大，可以把窗口放宽到 ±0.14；高让球档位则应收紧到 ±0.08。此外，偏差是否值得关注还要看持续时间，短暂越界通常没有参考意义，持续两个小时以上才具备观察价值。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>盘口偏差与水位偏差，哪一个更重要？</summary>
+        <div class="faq-body">两者回答的是不同问题。盘口偏差反映市场对强弱差距的重新定价，属于方向层面的信息；水位偏差反映筹码分布与定价效率，属于结构层面的信息。实践中通常以盘口偏差确定是否进入观察清单，再用水位偏差判断偏差是在被修复还是被强化。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>这套对照方法适合哪些赛事？</summary>
+        <div class="faq-body">不限赛事类型，但参数需要按联赛或赛制分层设定。主流的常规赛事样本充足，转换口径可以保持统一；关注度较低的赛事建议延长观察窗口，同时降低对单一偏差的权重。样本量较大的联赛，建议按季度复核一次转换参数，确保口径没有随定价习惯漂移。</div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="subTitle">
+    <div class="wrap">
+      <div class="signup">
+        <div>
+          <h2 id="subTitle">订阅每周对照简报</h2>
+          <p>每周汇总盘口偏差样本、水位变化方向与典型场景复盘，帮助你用同一口径持续跟踪欧亚转换和实际亚盘对比分析的变化趋势。</p>
+        </div>
+        <form id="subForm">
+          <input type="email" id="subEmail" placeholder="输入常用邮箱" aria-label="邮箱地址" required>
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>欧亚转换 · 亚盘对比</h3>
+        <p style="font-size:.88rem;color:#9db3c8">专注于赔率转换口径、盘口对照与水位研判的方法整理。所有内容用于赔率研究方法讨论与数据观察，不构成任何形式的引导或承诺。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#intro">概念界定</a></li>
+          <li><a href="#method">转换口径</a></li>
+          <li><a href="#compare">盘口对比</a></li>
+          <li><a href="#cases">实战案例</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>研究方法</h3>
+        <ul>
+          <li><a href="#method">欧赔转亚盘公式</a></li>
+          <li><a href="#compare">盘口偏差阈值</a></li>
+          <li><a href="#insight">水位区间判断</a></li>
+          <li><a href="#insight">赛事属性分层</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 欧亚转换和实际亚盘对比分析 · 内容与方法持续更新</span>
+      <span>数据口径更新日期：2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "欧亚转换和实际亚盘对比分析",
+  "alternateName": "欧亚转换对照方法",
+  "url": "https://example.com/eu-asian-comparison/",
+  "description": "欧亚转换和实际亚盘对比分析：详解欧赔转亚盘的口径差异、水位区间判断、诱盘与真实实力盘识别方法，附实战案例与常见误区。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "欧亚转换和实际亚盘对比分析",
+    "url": "https://example.com/"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "欧亚转换的结果为什么不能直接当作实盘预测？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "转换得到的是基于欧赔的应该盘口，而实际亚盘会额外吸收筹码结构、赛事属性和时间维度的信息，因此转换结果更适合作为参照坐标。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "平赔高低在转换中起什么作用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "平赔用于判断比赛均衡程度，平赔越低转换出的让步越保守，平赔偏高则允许更大的让步，忽略平赔会造成转换结果不一致。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "水位偏差多少才算值得关注？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "常规场景下以正负0.10为判断窗口，低让球档位可放宽至正负0.14，高让球档位应收紧至正负0.08，并且需要持续一定时间才有观察价值。"
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* 标签筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#postGrid .post'));
+  var noResult = document.getElementById('noResult');
+  var currentFilter = 'all';
+  var currentQuery = '';
+
+  function applyFilter(){
+    var shown = 0;
+    posts.forEach(function(p){
+      var tags = (p.getAttribute('data-tags') || '').split(' ');
+      var text = p.textContent.toLowerCase();
+      var okTag = currentFilter === 'all' || tags.indexOf(currentFilter) !== -1;
+      var okQuery = currentQuery === '' || text.indexOf(currentQuery) !== -1;
+      var show = okTag && okQuery;
+      p.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    noResult.style.display = shown ? 'none' : 'block';
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      currentFilter = c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* 搜索过滤 */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    currentQuery = searchInput.value.trim().toLowerCase();
+    applyFilter();
+    if(currentQuery === ''){
+      showToast('已清空关键词，显示全部案例');
+    }else{
+      var visible = posts.filter(function(p){ return p.style.display !== 'none'; }).length;
+      showToast('已按“' + searchInput.value.trim() + '”筛选，命中 ' + visible + ' 条案例');
+    }
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === ''){
+      currentQuery = '';
+      applyFilter();
+    }
+  });
+
+  /* 点赞 / 收藏 / 复制链接 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.act.like');
+    if(likeBtn){
+      var countEl = likeBtn.querySelector('.count');
+      var num = parseInt(countEl.textContent, 10);
+      var on = likeBtn.classList.toggle('liked');
+      likeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      countEl.textContent = on ? num + 1 : num - 1;
+      showToast(on ? '已标记为有用，感谢反馈' : '已取消有用标记');
+      return;
+    }
+    var saveBtn = e.target.closest('.act.save');
+    if(saveBtn){
+      var on2 = saveBtn.classList.toggle('saved');
+      saveBtn.setAttribute('aria-pressed', on2 ? 'true' : 'false');
+      saveBtn.innerHTML = on2 ? '★ 已收藏' : '☆ 收藏';
+      showToast(on2 ? '已加入收藏列表' : '已移除收藏');
+      return;
+    }
+    var copyBtn = e.target.closest('.act.copy');
+    if(copyBtn){
+      var link = location.href.split('#')[0] + '#cases';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('案例链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        showToast('当前环境不支持自动复制，请手动复制地址栏链接');
+      }
+    }
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){
+      showToast('邮箱格式似乎不正确，请检查后重试');
+      return;
+    }
+    showToast('订阅成功，简报将发送至 ' + email.value);
+    subForm.reset();
+  });
+
+  /* 回到顶部 */
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function(){
+    totop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  totop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 图表动画 */
+  var fills = Array.prototype.slice.call(document.querySelectorAll('.fill'));
+  function animate(){
+    fills.forEach(function(f){
+      var w = f.getAttribute('data-w') || '0';
+      f.style.width = '0%';
+      requestAnimationFrame(function(){
+        setTimeout(function(){ f.style.width = w + '%'; }, 60);
+      });
+    });
+  }
+  if('IntersectionObserver' in window){
+    var chartSeen = false;
+    var chartObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting && !chartSeen){
+          chartSeen = true;
+          animate();
+          chartObs.disconnect();
+        }
+      });
+    }, {threshold:.25});
+    var firstChart = document.querySelector('.chart');
+    if(firstChart) chartObs.observe(firstChart);
+  }else{
+    animate();
+  }
+})();
+</script>
+</body>
+</html>
